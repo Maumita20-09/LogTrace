@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LogTrace Analyzer</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>LogTrace</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="logfile" required>
+<button type="submit">Analyze</button>
+</form>
+
+{% if result %}
+
+<h2>Analysis Results</h2>
+
+<p>Failed Logins: {{ result.failed_logins }}</p>
+<p>Error Count: {{ result.errors }}</p>
+
+<h3>IP Activity</h3>
+<ul>
+{% for ip, count in result.ips.items() %}
+<li>{{ ip }} → {{ count }}</li>
+{% endfor %}
+</ul>
+
+{% if result.suspicious_ips %}
+<h3 style="color:red;">⚠ Suspicious IPs</h3>
+<ul>
+{% for ip, count in result.suspicious_ips.items() %}
+<li>{{ ip }} → {{ count }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% endif %}
+
+</body>
+</html>
